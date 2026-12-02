@@ -9,7 +9,7 @@ Layout Lab is a collection of five responsive web layouts exploring the capabili
 
 ## Live Demo
 
-[Explore Layout Lab](LIVE_DEMO_URL)
+[Explore Layout Lab](https://css-layout-lab-nine.vercel.app)
 
 ## Layout Challenges
 
