@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="A developer toolkit demonstrating responsive equal-height cards using CSS Flexbox.">
+
+  <title>04 — Equal-height Cards | Layout Lab</title>
+
+  <!-- Technology icons -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/equal-height.css">
+  <link rel="stylesheet" href="../css/navigation.css">
+</head>
+
+<body class="toolkit-page">
+
+  <!-- Shared project navigation -->
+
+  <header class="lab-nav">
+
+    <nav class="lab-breadcrumb" aria-label="Breadcrumb">
+
+      <a href="../index.html" class="lab-home">
+        LAYOUT LAB.
+      </a>
+
+      <span class="lab-separator" aria-hidden="true">/</span>
+
+      <span class="lab-current" aria-current="page">
+        04 — Equal-height
+      </span>
+
+    </nav>
+
+    <nav class="lab-controls" aria-label="Layout navigation">
+
+      <span class="lab-count">04 / 05</span>
+
+      <a href="../index.html">
+        All layouts
+      </a>
+
+      <a href="holy-grail.html"
+         aria-label="Previous layout: Holy Grail">
+        &larr;
+      </a>
+
+      <a href="dashboard.html"
+         aria-label="Next layout: Dashboard">
+        &rarr;
+      </a>
+
+    </nav>
+
+  </header>
+
+
+  <main class="toolkit-container">
+
+    <!-- Introduction -->
+
+    <section class="toolkit-intro">
+
+      <p class="toolkit-brand">
+        DEV / TOOLKIT.
+      </p>
+
+      <p class="toolkit-label">
+        THE DEVELOPER COLLECTION / 04
+      </p>
+
+      <h1>Tools for<br>building better.</h1>
+
+      <p class="toolkit-description">
+        A curated collection of technologies and tools
+        for designing, developing and delivering
+        modern web experiences.
+      </p>
+
+    </section>
+
+
+    <!-- Equal-height card collection -->
+
+    <section class="toolkit-grid"
+             aria-label="Developer tools">
+
+      <!-- 01 — React -->
+
+      <article class="tool-card">
+
+        <i class="devicon-react-original colored tool-symbol"
+           aria-hidden="true"></i>
+
+        <span class="tool-category">01 / LIBRARY</span>
+
+        <h2>React</h2>
+
+        <p class="tool-description">
+          Build interactive user interfaces using
+          reusable components and declarative
+          state management.
+        </p>
+
+        <div class="tool-actions">
+
+          <a href="https://react.dev/">
+            Explore React &nearr;
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- 02 — Next.js -->
+
+      <article class="tool-card">
+
+        <i class="devicon-nextjs-plain tool-symbol"
+           aria-hidden="true"></i>
+
+        <span class="tool-category">02 / FRAMEWORK</span>
+
+        <h2>Next.js</h2>
+
+        <p class="tool-description">
+          A React framework for building modern
+          full-stack web applications with file-based
+          routing, server rendering, static generation
+          and performance optimisation.
+        </p>
+
+        <div class="tool-actions">
+
+          <a href="https://nextjs.org/">
+            Explore Next.js &nearr;
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- 03 — TypeScript -->
+
+      <article class="tool-card">
+
+        <i class="devicon-typescript-plain colored tool-symbol"
+           aria-hidden="true"></i>
+
+        <span class="tool-category">03 / LANGUAGE</span>
+
+        <h2>TypeScript</h2>
+
+        <p class="tool-description">
+          JavaScript with static typing for more
+          maintainable code.
+        </p>
+
+        <div class="tool-actions">
+
+          <a href="https://www.typescriptlang.org/">
+            Explore TypeScript &nearr;
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- 04 — Tailwind CSS -->
+
+      <article class="tool-card">
+
+        <i class="devicon-tailwindcss-original colored tool-symbol"
+           aria-hidden="true"></i>
+
+        <span class="tool-category">04 / STYLING</span>
+
+        <h2>Tailwind CSS</h2>
+
+        <p class="tool-description">
+          A utility-first CSS framework for creating
+          responsive and consistent interfaces directly
+          within your markup.
+        </p>
+
+        <div class="tool-actions">
+
+          <a href="https://tailwindcss.com/">
+            Explore Tailwind &nearr;
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- 05 — Figma -->
+
+      <article class="tool-card">
+
+        <i class="devicon-figma-plain colored tool-symbol"
+           aria-hidden="true"></i>
+
+        <span class="tool-category">05 / DESIGN</span>
+
+        <h2>Figma</h2>
+
+        <p class="tool-description">
+          Design, prototype and collaborate on
+          digital experiences.
+        </p>
+
+        <div class="tool-actions">
+
+          <a href="https://www.figma.com/">
+            Explore Figma &nearr;
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- 06 — Git -->
+
+      <article class="tool-card">
+
+        <i class="devicon-git-plain colored tool-symbol"
+           aria-hidden="true"></i>
+
+        <span class="tool-category">06 / VERSION CONTROL</span>
+
+        <h2>Git</h2>
+
+        <p class="tool-description">
+          A distributed version control system that
+          helps developers track changes, manage
+          branches and collaborate on software
+          projects efficiently.
+        </p>
+
+        <div class="tool-actions">
+
+          <a href="https://git-scm.com/">
+            Explore Git &nearr;
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- 07 — Motion -->
+
+      <article class="tool-card">
+
+        <i class="devicon-framermotion-original tool-symbol"
+           aria-hidden="true"></i>
+
+        <span class="tool-category">07 / ANIMATION</span>
+
+        <h2>Motion</h2>
+
+        <p class="tool-description">
+          Create expressive animations, gestures
+          and interactive transitions for modern
+          web interfaces.
+        </p>
+
+        <div class="tool-actions">
+
+          <a href="https://motion.dev/">
+            Explore Motion &nearr;
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- 08 — Vite -->
+
+      <article class="tool-card">
+
+        <i class="devicon-vitejs-plain colored tool-symbol"
+           aria-hidden="true"></i>
+
+        <span class="tool-category">08 / BUILD TOOL</span>
+
+        <h2>Vite</h2>
+
+        <p class="tool-description">
+          Fast development tooling for modern
+          web projects.
+        </p>
+
+        <div class="tool-actions">
+
+          <a href="https://vite.dev/">
+            Explore Vite &nearr;
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- 09 — Vercel -->
+
+      <article class="tool-card">
+
+        <i class="devicon-vercel-original tool-symbol"
+           aria-hidden="true"></i>
+
+        <span class="tool-category">09 / DEPLOYMENT</span>
+
+        <h2>Vercel</h2>
+
+        <p class="tool-description">
+          Deploy and host modern web applications
+          with automated deployments, preview
+          environments and globally distributed
+          infrastructure.
+        </p>
+
+        <div class="tool-actions">
+
+          <a href="https://vercel.com/">
+            Explore Vercel &nearr;
+          </a>
+
+        </div>
+
+      </article>
+
+    </section>
+
+  </main>
+
+
+  <!-- Footer -->
+
+  <footer class="toolkit-footer">
+
+    <span>DEV / TOOLKIT &copy; 2026</span>
+
+    <span>Layout Lab / Challenge 04</span>
+
+    <span>Built with HTML &amp; CSS.</span>
+
+  </footer>
+
+</body>
+</html>

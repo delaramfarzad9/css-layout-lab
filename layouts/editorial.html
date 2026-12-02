@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="A developer journal exploring modern CSS, JavaScript,
+    accessibility and front-end development."
+  >
+
+  <title>01 — Editorial | Layout Lab</title>
+
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/editorial.css">
+  <link rel="stylesheet" href="../css/navigation.css">
+</head>
+
+<body>
+
+  <!-- Shared project navigation -->
+
+  <header class="lab-nav">
+
+    <nav class="lab-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="lab-home">
+        LAYOUT LAB.
+      </a>
+
+      <span class="lab-separator" aria-hidden="true">/</span>
+
+      <span class="lab-current" aria-current="page">
+        01 — Editorial
+      </span>
+    </nav>
+
+    <nav class="lab-controls" aria-label="Layout navigation">
+
+      <span class="lab-count">01 / 05</span>
+
+      <a href="../index.html">
+        All layouts
+      </a>
+
+      <span class="lab-disabled" aria-hidden="true">
+        &larr;
+      </span>
+
+      <a href="masonry.html" aria-label="Next layout: Masonry">
+        &rarr;
+      </a>
+
+    </nav>
+
+  </header>
+
+
+  <!-- Editorial layout -->
+
+  <main class="editorial-container">
+
+    <section class="editorial-grid" aria-labelledby="blog-title">
+
+      <!-- Main heading -->
+
+      <h1 id="blog-title" class="blog-heading">
+        Blog.
+      </h1>
+
+      <!-- Introduction -->
+
+      <div class="blog-intro">
+
+        <span class="eyebrow">
+          THE DEVELOPER JOURNAL / 001
+        </span>
+
+        <p>
+          A collection of thoughts, discoveries and lessons
+          from my journey as a front-end developer.
+          Exploring code, design and the evolving web.
+        </p>
+
+      </div>
+
+
+      <!-- Article 01 -->
+
+      <article class="blog-card article-1">
+
+        <span class="card-category">01 / CSS</span>
+
+        <h2>Beyond the basics of CSS Grid.</h2>
+
+        <div class="card-bottom">
+
+          <p>
+            Exploring named grid areas, responsive layouts
+            and the power of two-dimensional design.
+          </p>
+
+          <span class="card-meta">5 MIN READ</span>
+
+        </div>
+
+      </article>
+
+
+      <!-- Article 02 -->
+
+      <article class="blog-card article-2">
+
+        <span class="card-category">02 / ACCESSIBILITY</span>
+
+        <h2>What makes a website truly accessible?</h2>
+
+        <div class="card-bottom">
+
+          <p>
+            Building digital experiences that work
+            for everyone, not just the majority.
+          </p>
+
+          <span class="card-meta">6 MIN READ</span>
+
+        </div>
+
+      </article>
+
+
+      <!-- Featured article -->
+
+      <article class="blog-card featured-article">
+
+        <span class="card-category">03 / FEATURED</span>
+
+        <h2>Building for the web in the age of AI.</h2>
+
+        <div class="card-bottom">
+
+          <p>
+            How artificial intelligence is changing
+            the way developers learn, think and build.
+          </p>
+
+          <span class="card-meta">8 MIN READ</span>
+
+        </div>
+
+      </article>
+
+
+      <!-- Article 04 -->
+
+      <article class="blog-card article-3">
+
+        <span class="card-category">04 / TYPESCRIPT</span>
+
+        <h2>Learning TypeScript as a React developer.</h2>
+
+        <div class="card-bottom">
+
+          <p>
+            Moving beyond JavaScript towards
+            more predictable and maintainable code.
+          </p>
+
+          <span class="card-meta">7 MIN READ</span>
+
+        </div>
+
+      </article>
+
+
+      <!-- Article 05 -->
+
+      <article class="blog-card article-4">
+
+        <span class="card-category">05 / JAVASCRIPT</span>
+
+        <h2>Understanding the power of array methods.</h2>
+
+        <div class="card-bottom">
+
+          <p>
+            Writing cleaner JavaScript with map,
+            filter, reduce and other essential methods.
+          </p>
+
+          <span class="card-meta">5 MIN READ</span>
+
+        </div>
+
+      </article>
+
+
+      <!-- Article 06 -->
+
+      <article class="blog-card article-5">
+
+        <span class="card-category">06 / DESIGN</span>
+
+        <h2>Where design meets development.</h2>
+
+        <div class="card-bottom">
+
+          <p>
+            Translating visual concepts into
+            responsive and reusable interfaces.
+          </p>
+
+          <span class="card-meta">4 MIN READ</span>
+
+        </div>
+
+      </article>
+
+
+      <!-- Article 07 -->
+
+      <article class="blog-card article-6">
+
+        <span class="card-category">07 / REACT</span>
+
+        <h2>Thinking in reusable components.</h2>
+
+        <div class="card-bottom">
+
+          <p>
+            Creating scalable interfaces through
+            composition and component architecture.
+          </p>
+
+          <span class="card-meta">6 MIN READ</span>
+
+        </div>
+
+      </article>
+
+
+      <!-- Article 08 -->
+
+      <article class="blog-card article-7">
+
+        <span class="card-category">08 / PERFORMANCE</span>
+
+        <h2>Small changes. Faster websites.</h2>
+
+        <div class="card-bottom">
+
+          <p>
+            Practical techniques for improving
+            front-end performance and user experience.
+          </p>
+
+          <span class="card-meta">5 MIN READ</span>
+
+        </div>
+
+      </article>
+
+    </section>
+
+  </main>
+
+
+  <!-- Footer -->
+
+  <footer class="site-footer">
+
+    <p>Developer Journal &copy; 2026</p>
+
+    <p>Layout Lab / Challenge 01</p>
+
+    <p>Built with HTML &amp; CSS.</p>
+
+  </footer>
+
+</body>
+</html>

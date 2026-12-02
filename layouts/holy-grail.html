@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="SetCoffee portfolio case study demonstrating a responsive Holy Grail layout using CSS Grid and Flexbox.">
+
+  <title>03 — Holy Grail | Layout Lab</title>
+
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/holy-grail.css">
+  <link rel="stylesheet" href="../css/navigation.css">
+</head>
+
+<body class="case-study-page" id="top">
+
+  <!-- 01 — Header -->
+
+  <header class="case-header">
+
+    <!-- Shared project navigation -->
+
+    <div class="lab-nav">
+
+      <nav class="lab-breadcrumb" aria-label="Breadcrumb">
+
+        <a href="../index.html" class="lab-home">
+          LAYOUT LAB.
+        </a>
+
+        <span class="lab-separator" aria-hidden="true">/</span>
+
+        <span class="lab-current" aria-current="page">
+          03 — Holy Grail
+        </span>
+
+      </nav>
+
+      <nav class="lab-controls" aria-label="Layout navigation">
+
+        <span class="lab-count">03 / 05</span>
+
+        <a href="../index.html">
+          All layouts
+        </a>
+
+        <a href="masonry.html"
+           aria-label="Previous layout: Masonry">
+          &larr;
+        </a>
+
+        <a href="equal-height.html"
+           aria-label="Next layout: Equal-height cards">
+          &rarr;
+        </a>
+
+      </nav>
+
+    </div>
+
+
+    <!-- Portfolio branding -->
+
+    <div class="case-brand-row">
+
+      <a href="https://dela-codes.vercel.app/" class="brand">
+        DELA.
+      </a>
+
+      <p class="header-label">
+        FRONT-END DEVELOPER
+      </p>
+
+      <nav class="header-nav" aria-label="Portfolio navigation">
+
+        <a href="https://dela-codes.vercel.app/">
+          Portfolio &nearr;
+        </a>
+
+        <a href="https://github.com/delaramfarzad9">
+          GitHub &nearr;
+        </a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+
+  <!-- 02 — Left sidebar -->
+
+  <nav class="case-nav" aria-label="Case study contents">
+
+    <p class="section-label">CONTENTS</p>
+
+    <ol class="contents-list">
+      <li><a href="#overview">01 / Overview</a></li>
+      <li><a href="#challenge">02 / The challenge</a></li>
+      <li><a href="#design">03 / Design approach</a></li>
+      <li><a href="#features">04 / Key features</a></li>
+      <li><a href="#development">05 / Development</a></li>
+      <li><a href="#reflection">06 / Reflection</a></li>
+    </ol>
+
+  </nav>
+
+
+  <!-- 03 — Main content -->
+
+  <main class="case-main" id="main-content">
+
+    <!-- Project overview -->
+
+    <section class="case-intro" id="overview">
+
+      <p class="section-label">SELECTED WORK / 01</p>
+
+      <h1>SetCoffee.</h1>
+
+      <p class="case-subtitle">
+        A digital experience for coffee lovers.
+      </p>
+
+      <p class="case-description">
+        A responsive e-commerce application designed
+        to combine a refined visual identity with
+        intuitive product discovery and a seamless
+        shopping experience.
+      </p>
+
+      <figure class="project-figure">
+
+        <img
+          src="../assets/images/case-study/setcoffee-home.png"
+          alt="SetCoffee e-commerce homepage"
+        >
+
+        <figcaption>
+          FIG 01 — SetCoffee homepage
+        </figcaption>
+
+      </figure>
+
+    </section>
+
+
+    <!-- The challenge -->
+
+    <section class="case-section" id="challenge">
+
+      <p class="section-label">02 / THE CHALLENGE</p>
+
+      <h2>Making online shopping effortless.</h2>
+
+      <p>
+        E-commerce websites need to balance visual
+        appeal with usability. Customers should be
+        able to discover products, compare options
+        and manage their shopping cart without
+        unnecessary complexity.
+      </p>
+
+      <p>
+        The challenge was to create a responsive,
+        visually consistent shopping experience
+        while maintaining a reusable and
+        maintainable frontend architecture.
+      </p>
+
+    </section>
+
+
+    <!-- Design approach -->
+
+    <section class="case-section" id="design">
+
+      <p class="section-label">03 / DESIGN APPROACH</p>
+
+      <h2>Where aesthetics meet functionality.</h2>
+
+      <p>
+        The design focuses on product presentation,
+        clear visual hierarchy, consistent spacing
+        and intuitive navigation.
+      </p>
+
+      <p>
+        Responsive layouts and subtle animations
+        support the shopping experience while
+        maintaining a consistent visual identity
+        across different screen sizes.
+      </p>
+
+    </section>
+
+
+    <!-- Key features -->
+
+    <section class="case-section" id="features">
+
+      <p class="section-label">04 / KEY FEATURES</p>
+
+      <h2>Designed around the customer journey.</h2>
+
+      <ul class="feature-list">
+        <li>Product search</li>
+        <li>Product filtering and sorting</li>
+        <li>Shopping cart functionality</li>
+        <li>Product availability notifications interface</li>
+        <li>Responsive product layouts</li>
+        <li>Interactive animations and transitions</li>
+      </ul>
+
+      <figure class="project-figure">
+
+        <img
+          src="../assets/images/case-study/setcoffee-products.png"
+          alt="SetCoffee product listing and filtering interface"
+          loading="lazy"
+        >
+
+        <figcaption>
+          FIG 02 — Product discovery and filtering
+        </figcaption>
+
+      </figure>
+
+      <figure class="project-figure cart-figure">
+
+        <img
+          src="../assets/images/case-study/setcoffee-cart.png"
+          alt="SetCoffee shopping cart interface"
+          loading="lazy"
+        >
+
+        <figcaption>
+          FIG 03 — Shopping cart experience
+        </figcaption>
+
+      </figure>
+
+    </section>
+
+
+    <!-- Development -->
+
+    <section class="case-section" id="development">
+
+      <p class="section-label">05 / DEVELOPMENT</p>
+
+      <h2>Building a maintainable storefront.</h2>
+
+      <p>
+        The application is built with Next.js and
+        React, using reusable components to organise
+        the interface and manage interactive
+        functionality.
+      </p>
+
+      <p>
+        Tailwind CSS supports consistent styling
+        and responsive layouts, while Framer Motion
+        provides animations and visual feedback
+        throughout the application.
+      </p>
+
+      <p>
+        JavaScript handles product search, filtering,
+        sorting and shopping cart interactions.
+        The application is deployed using Vercel.
+      </p>
+
+    </section>
+
+
+    <!-- Reflection -->
+
+    <section class="case-section" id="reflection">
+
+      <p class="section-label">06 / REFLECTION</p>
+
+      <h2>Beyond visual design.</h2>
+
+      <p>
+        SetCoffee provided an opportunity to explore
+        the relationship between visual design,
+        application state and customer interactions
+        within an e-commerce environment.
+      </p>
+
+      <p>
+        The project strengthened my understanding
+        of reusable components, responsive design
+        and interactive frontend development.
+      </p>
+
+      <p>
+        Potential future improvements include
+        backend integration, customer authentication
+        and a complete checkout workflow.
+      </p>
+
+    </section>
+
+  </main>
+
+
+  <!-- 04 — Right sidebar -->
+
+  <aside class="case-aside" aria-label="Project information">
+
+    <p class="section-label">PROJECT DETAILS</p>
+
+    <dl class="project-details">
+
+      <div>
+        <dt>Project</dt>
+        <dd>SetCoffee</dd>
+      </div>
+
+      <div>
+        <dt>Role</dt>
+        <dd>Front-end Developer</dd>
+      </div>
+
+      <div>
+        <dt>Type</dt>
+        <dd>Personal project</dd>
+      </div>
+
+      <div>
+        <dt>Category</dt>
+        <dd>E-commerce</dd>
+      </div>
+
+      <div>
+        <dt>Deployment</dt>
+        <dd>Vercel</dd>
+      </div>
+
+    </dl>
+
+
+    <!-- Technology stack -->
+
+    <section class="tech-section">
+
+      <h2 class="section-label">TECH STACK</h2>
+
+      <ul class="tech-list">
+        <li>Next.js</li>
+        <li>React</li>
+        <li>JavaScript</li>
+        <li>Tailwind CSS</li>
+        <li>Framer Motion</li>
+        <li>Vercel</li>
+      </ul>
+
+    </section>
+
+
+    <!-- Project links -->
+
+    <section class="project-links">
+
+      <h2 class="section-label">LINKS</h2>
+
+      <a href="https://setcoffee-shop.vercel.app/">
+        Live website &nearr;
+      </a>
+
+      <a href="https://github.com/delaramfarzad9">
+        GitHub profile &nearr;
+      </a>
+
+      <a href="https://dela-codes.vercel.app/">
+        Portfolio &nearr;
+      </a>
+
+    </section>
+
+  </aside>
+
+
+  <!-- 05 — Footer -->
+
+  <footer class="case-footer">
+
+    <span>&copy; 2026 Delaram Farzad</span>
+
+    <span>Layout Lab / Challenge 03</span>
+
+    <a href="#top">Back to top &uarr;</a>
+
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,493 @@
+
+/* ========================================
+   01. MOBILE-FIRST HOLY GRAIL ARCHITECTURE
+======================================== */
+
+.case-study-page {
+  --case-nav-width: 200px;
+  --case-aside-width: 220px;
+  --case-gap: 2rem;
+
+  display: grid;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto auto;
+
+  grid-template-areas:
+    "header"
+    "nav"
+    "main"
+    "aside"
+    "footer";
+
+  gap: var(--case-gap);
+
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+
+/* ========================================
+   02. NAMED GRID AREAS
+======================================== */
+
+.case-header {
+  grid-area: header;
+}
+
+.case-nav {
+  grid-area: nav;
+}
+
+.case-main {
+  grid-area: main;
+}
+
+.case-aside {
+  grid-area: aside;
+}
+
+.case-footer {
+  grid-area: footer;
+}
+
+.case-header,
+.case-nav,
+.case-main,
+.case-aside,
+.case-footer {
+  min-width: 0;
+}
+
+
+/* ========================================
+   03. SHARED TYPOGRAPHY
+======================================== */
+
+.section-label,
+.header-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--color-muted);
+  letter-spacing: 0.05em;
+}
+
+.header-nav a,
+.project-links a,
+.case-footer a,
+.brand {
+  transition: color var(--transition);
+}
+
+.header-nav a:hover,
+.project-links a:hover,
+.case-footer a:hover,
+.brand:hover {
+  color: #fff;
+}
+
+
+/* ========================================
+   04. HEADER AND SHARED NAVIGATION
+======================================== */
+
+.case-header {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+/* Keep shared navigation inside the header */
+
+.case-header .lab-nav {
+  padding-inline: 0;
+}
+
+/* Original portfolio branding */
+
+.case-brand-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: var(--space-sm);
+  padding-block: var(--space-md);
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.header-label {
+  display: none;
+}
+
+.header-nav {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: var(--space-sm);
+
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+
+/* ========================================
+   05. LEFT SIDEBAR
+======================================== */
+
+.case-nav {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-md);
+  padding-block: var(--space-sm);
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contents-list {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: var(--space-xs);
+
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contents-list a {
+  display: block;
+
+  padding: 0.65rem 0.8rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+
+  font-size: 0.8rem;
+  color: var(--color-muted);
+
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.contents-list a:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+
+/* ========================================
+   06. MAIN CASE STUDY
+======================================== */
+
+.case-main {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-xl);
+}
+
+.case-intro,
+.case-section {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-sm);
+}
+
+.case-intro h1 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 1;
+
+  overflow-wrap: anywhere;
+}
+
+.case-subtitle {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: var(--color-muted);
+}
+
+.case-description {
+  max-width: 60ch;
+
+  line-height: 1.8;
+  margin-block: var(--space-sm);
+}
+
+.case-section {
+  padding-top: var(--space-lg);
+
+  border-top: 1px solid var(--color-border);
+
+  scroll-margin-top: 2rem;
+}
+
+.case-section h2 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.case-section > p:not(.section-label) {
+  max-width: 65ch;
+
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--color-muted);
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-xs);
+
+  padding-left: 1.2rem;
+  margin: var(--space-sm) 0 0;
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+
+/* ========================================
+   07. PROJECT SCREENSHOTS
+======================================== */
+
+.project-figure {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-xs);
+  margin: var(--space-sm) 0 0;
+}
+
+.project-figure img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+}
+
+.project-figure figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-muted);
+}
+
+/* Keep the narrow cart screenshot centred */
+
+.cart-figure {
+  width: 100%;
+  max-width: 480px;
+  align-self: center;
+}
+
+
+/* ========================================
+   08. RIGHT SIDEBAR
+======================================== */
+
+.case-aside,
+.project-details {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-md);
+}
+
+.case-aside {
+  padding-block: var(--space-sm);
+
+  border-top: 1px solid var(--color-border);
+}
+
+.project-details {
+  margin: 0;
+}
+
+.project-details dt {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.project-details dd {
+  margin: 0.4rem 0 0;
+
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.tech-section,
+.project-links {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+
+  border-top: 1px solid var(--color-border);
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: var(--space-xs);
+
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tech-list li {
+  padding: 0.4rem 0.6rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+}
+
+.project-links a {
+  font-size: 0.85rem;
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+/* ========================================
+   09. FOOTER
+======================================== */
+
+.case-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: var(--space-sm);
+  padding-block: var(--space-md);
+
+  border-top: 1px solid var(--color-border);
+
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-muted);
+}
+
+
+/* ========================================
+   10. TABLET — TWO COLUMNS
+======================================== */
+
+@media (min-width: 768px) {
+
+  .case-study-page {
+    grid-template-columns: 180px minmax(0, 1fr);
+
+    grid-template-rows: auto 1fr auto auto;
+
+    grid-template-areas:
+      "header header"
+      "nav    main"
+      "nav    aside"
+      "footer footer";
+
+    padding-inline: var(--space-lg);
+  }
+
+  .header-label {
+    display: block;
+  }
+
+  .case-nav {
+    border-bottom: none;
+    border-right: 1px solid var(--color-border);
+
+    padding-right: var(--space-sm);
+  }
+
+  .contents-list {
+    flex-direction: column;
+  }
+
+  .contents-list a {
+    border: none;
+    padding-inline: 0.5rem;
+  }
+
+}
+
+
+/* ========================================
+   11. DESKTOP — THREE COLUMNS
+======================================== */
+
+@media (min-width: 1200px) {
+
+  .case-study-page {
+    grid-template-columns:
+      var(--case-nav-width)
+      minmax(0, 1fr)
+      var(--case-aside-width);
+
+    grid-template-rows: auto 1fr auto;
+
+    grid-template-areas:
+      "header header header"
+      "nav    main   aside"
+      "footer footer footer";
+
+    padding-inline: var(--space-xl);
+  }
+
+  .case-aside {
+    border-top: none;
+    border-left: 1px solid var(--color-border);
+
+    padding-left: var(--space-md);
+  }
+
+}
+
+
+/* ========================================
+   12. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .case-study-page a {
+    transition: none;
+  }
+
+}

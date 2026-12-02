@@ -1,0 +1,41 @@
+:root {
+  /* Colours */
+  --color-bg: #141414;
+  --color-text: #e4e0d8;
+  --color-muted: #a3a3a3;
+  --color-border: #454545;
+  --color-featured: #e4e0d8;
+  --color-featured-text: #141414;
+
+  /* Typography */
+  --font-display: "Bodoni Moda", Georgia, serif;
+  --font-body: "Space Grotesk", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* Layout */
+  --container-width: 1440px;
+  --card-radius: 8px;
+  --card-min-height: 320px;
+  --grid-gap: 1rem;
+  --card-offset: 3rem;
+
+  /* Motion */
+  --transition: 250ms ease;
+
+  /* Surface colours */
+--color-surface: #202020;
+--color-surface-raised: #292929;
+
+/* Semantic colours */
+--color-success: #91c7a2;
+--color-warning: #e5ba6d;
+--color-danger: #e58181;
+}

@@ -1,0 +1,308 @@
+
+/* ========================================
+   01. PAGE TOKENS
+======================================== */
+
+.toolkit-page {
+  --tool-gap: 1.25rem;
+  --tool-min-height: 320px;
+  --tool-surface: #1c1c1c;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+
+/* ========================================
+   02. MAIN CONTAINER
+======================================== */
+
+.toolkit-container {
+  width: 100%;
+  max-width: var(--container-width);
+
+  margin-inline: auto;
+  padding: var(--space-lg) var(--space-md);
+
+  flex: 1;
+}
+
+
+/* ========================================
+   03. INTRODUCTION
+======================================== */
+
+.toolkit-intro {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-md);
+
+  padding-block: var(--space-lg) var(--space-xl);
+}
+
+.toolkit-brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.toolkit-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
+.toolkit-intro h1 {
+  font-size: clamp(2.5rem, 8vw, 7rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.toolkit-description {
+  max-width: 55ch;
+
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+
+/* ========================================
+   04. FLEXBOX CARD GRID
+======================================== */
+
+.toolkit-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+
+  gap: var(--tool-gap);
+}
+
+
+/* ========================================
+   05. EQUAL-HEIGHT CARDS
+======================================== */
+
+.tool-card {
+  flex: 0 0 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-sm);
+
+  min-width: 0;
+  min-height: var(--tool-min-height);
+
+  padding: var(--space-md);
+
+  background-color: var(--tool-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.tool-card h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+
+  overflow-wrap: anywhere;
+}
+
+.tool-category {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.tool-description {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+
+/* ========================================
+   06. TECHNOLOGY ICONS
+======================================== */
+
+.tool-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 56px;
+  height: 56px;
+
+  flex-shrink: 0;
+
+  font-size: 2.75rem;
+  font-style: normal;
+
+  margin-bottom: var(--space-xs);
+}
+
+/* Light icons for the dark background */
+
+.devicon-nextjs-plain,
+.devicon-vercel-original {
+  color: var(--color-text);
+}
+
+.devicon-framermotion-original {
+  color: #e9ed76;
+}
+
+
+/* ========================================
+   07. BOTTOM-ALIGNED ACTIONS
+======================================== */
+
+.tool-actions {
+  margin-top: auto;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-top: var(--space-sm);
+
+  border-top: 1px solid var(--color-border);
+}
+
+.tool-actions a {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+
+  padding-block: 0.5rem;
+
+  transition: color var(--transition);
+}
+
+.tool-actions a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+/* ========================================
+   08. HOVER EFFECTS
+======================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .tool-card:hover {
+    background-color: #252525;
+    border-color: var(--color-muted);
+
+    transform: translateY(-4px);
+  }
+
+}
+
+
+/* ========================================
+   09. KEYBOARD ACCESSIBILITY
+======================================== */
+
+.tool-actions a:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+
+/* ========================================
+   10. FOOTER
+======================================== */
+
+.toolkit-footer {
+  width: 100%;
+  max-width: var(--container-width);
+
+  margin-inline: auto;
+  margin-top: var(--space-xl);
+
+  padding: var(--space-md);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: var(--space-sm);
+
+  border-top: 1px solid var(--color-border);
+
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-muted);
+}
+
+
+/* ========================================
+   11. TABLET — TWO COLUMNS
+======================================== */
+
+@media (min-width: 640px) {
+
+  .toolkit-container {
+    padding-inline: var(--space-lg);
+  }
+
+  .tool-card {
+    flex: 0 0 calc((100% - var(--tool-gap)) / 2);
+  }
+
+}
+
+
+/* ========================================
+   12. DESKTOP — THREE COLUMNS
+======================================== */
+
+@media (min-width: 1024px) {
+
+  .toolkit-container {
+    padding-inline: var(--space-xl);
+  }
+
+  .tool-card {
+    flex: 0 0 calc((100% - 2 * var(--tool-gap)) / 3);
+  }
+
+}
+
+
+/* ========================================
+   13. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tool-card,
+  .tool-actions a {
+    transition: none;
+  }
+
+  .tool-card:hover {
+    transform: none;
+  }
+
+}

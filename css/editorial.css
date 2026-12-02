@@ -1,0 +1,334 @@
+
+/* ========================================
+   01. CONTAINER
+======================================== */
+
+.editorial-container {
+  max-width: var(--container-width);
+  margin-inline: auto;
+
+  padding: var(--space-lg) var(--space-md)
+    var(--space-2xl);
+}
+
+
+/* ========================================
+   02. MOBILE-FIRST GRID
+======================================== */
+
+.editorial-grid {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  grid-template-areas:
+    "heading"
+    "intro"
+    "article1"
+    "article2"
+    "featured"
+    "article3"
+    "article4"
+    "article5"
+    "article6"
+    "article7";
+
+  gap: var(--grid-gap);
+}
+
+
+/* ========================================
+   03. NAMED GRID AREAS
+======================================== */
+
+.blog-heading {
+  grid-area: heading;
+}
+
+.blog-intro {
+  grid-area: intro;
+}
+
+.article-1 {
+  grid-area: article1;
+}
+
+.article-2 {
+  grid-area: article2;
+}
+
+.featured-article {
+  grid-area: featured;
+}
+
+.article-3 {
+  grid-area: article3;
+}
+
+.article-4 {
+  grid-area: article4;
+}
+
+.article-5 {
+  grid-area: article5;
+}
+
+.article-6 {
+  grid-area: article6;
+}
+
+.article-7 {
+  grid-area: article7;
+}
+
+
+/* ========================================
+   04. HEADING AND INTRODUCTION
+======================================== */
+
+.blog-heading {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 14vw, 12rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.07em;
+
+  margin-bottom: var(--space-md);
+}
+
+.blog-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  gap: var(--space-sm);
+  padding-bottom: var(--space-lg);
+}
+
+.blog-intro p {
+  max-width: 36ch;
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+
+/* ========================================
+   05. REUSABLE ARTICLE CARDS
+======================================== */
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-md);
+
+  min-width: 0;
+  min-height: var(--card-min-height);
+
+  padding: var(--space-md);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.card-category,
+.card-meta {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+}
+
+.blog-card h2 {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+
+  overflow-wrap: anywhere;
+}
+
+.card-bottom {
+  margin-top: auto;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-sm);
+}
+
+.card-bottom p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.card-meta {
+  opacity: 0.75;
+}
+
+
+/* ========================================
+   06. FEATURED ARTICLE
+======================================== */
+
+.featured-article {
+  position: relative;
+
+  background-color: var(--color-featured);
+  color: var(--color-featured-text);
+
+  border-color: var(--color-featured);
+}
+
+
+/* ========================================
+   07. HOVER INTERACTIONS
+======================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .blog-card:not(.featured-article):hover {
+    background-color: var(--color-featured);
+    color: var(--color-featured-text);
+    border-color: var(--color-featured);
+
+    transform: translateY(-4px);
+  }
+
+  .featured-article:hover {
+    transform: rotate(-1deg);
+  }
+
+}
+
+
+/* ========================================
+   08. TABLET LAYOUT
+======================================== */
+
+@media (min-width: 640px) {
+
+  .editorial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-areas:
+      "intro    heading"
+      "article1 article2"
+      "featured article3"
+      "article4 article5"
+      "article6 article7";
+  }
+
+  .blog-heading {
+    text-align: right;
+    align-self: end;
+  }
+
+  .editorial-container {
+    padding-inline: var(--space-lg);
+  }
+
+}
+
+
+/* ========================================
+   09. DESKTOP LAYOUT
+======================================== */
+
+@media (min-width: 1024px) {
+
+  .editorial-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    grid-template-areas:
+      "intro    intro    heading  heading"
+      "article1 article2 featured article3"
+      "article4 article5 article6 article7";
+
+    align-items: start;
+  }
+
+  .editorial-container {
+    padding-inline: var(--space-xl);
+
+    /* Space for the staggered cards */
+    padding-bottom:
+      calc(var(--space-2xl) + var(--card-offset));
+  }
+
+  .blog-heading {
+    margin-bottom: var(--space-lg);
+  }
+
+  .article-2,
+  .article-3,
+  .article-5,
+  .article-7 {
+    position: relative;
+    top: var(--card-offset);
+  }
+
+  .featured-article {
+    transform: rotate(2deg);
+    z-index: 1;
+  }
+
+}
+
+
+/* ========================================
+   10. FOOTER
+======================================== */
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: var(--space-sm);
+
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding: var(--space-md);
+
+  border-top: 1px solid var(--color-border);
+
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+
+/* ========================================
+   11. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .blog-card {
+    transition: none;
+  }
+
+  .blog-card:not(.featured-article):hover {
+    transform: none;
+  }
+
+  .featured-article:hover {
+    transform: none;
+  }
+
+}

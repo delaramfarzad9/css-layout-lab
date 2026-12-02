@@ -1,0 +1,921 @@
+/* ========================================
+   01. DASHBOARD TOKENS
+======================================== */
+
+.dashboard-page {
+  --sidebar-width: 68px;
+  --dashboard-header-height: 72px;
+
+  --dashboard-surface: #202020;
+  --dashboard-raised: #292929;
+
+  --dashboard-accent: #9289d7;
+  --dashboard-accent-dark: #514b91;
+  --dashboard-accent-soft: #38354e;
+
+  --dashboard-success: #91c7a2;
+  --dashboard-warning: #e5ba6d;
+  --dashboard-danger: #e58181;
+
+  --dashboard-gap: 1.25rem;
+  --dashboard-radius: 12px;
+
+  height: 100vh;
+  height: 100dvh;
+
+  overflow: hidden;
+}
+
+
+/* ========================================
+   02. FIXED SIDEBAR
+======================================== */
+
+.dashboard-sidebar {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  width: var(--sidebar-width);
+
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-lg);
+  padding: 1rem 0.65rem;
+
+  background-color: var(--dashboard-surface);
+  border-right: 1px solid var(--color-border);
+
+  overflow-y: auto;
+
+  z-index: 20;
+}
+
+.dashboard-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.65rem;
+
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.dashboard-brand i {
+  color: var(--dashboard-accent);
+  font-size: 1.6rem;
+}
+
+.dashboard-brand span {
+  display: none;
+}
+
+
+/* ========================================
+   03. SIDEBAR NAVIGATION
+======================================== */
+
+.dashboard-nav {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.4rem;
+}
+
+.nav-label {
+  display: none;
+
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+
+  color: var(--color-muted);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.75rem;
+  padding: 0.8rem;
+
+  border-radius: 8px;
+
+  color: var(--color-muted);
+  font-size: 0.85rem;
+
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.nav-link i {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.nav-link span {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  background-color: var(--dashboard-raised);
+  color: var(--color-text);
+}
+
+.nav-link.active {
+  background-color: var(--dashboard-accent-soft);
+  color: var(--color-text);
+}
+
+.sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-md);
+
+  margin-top: auto;
+}
+
+.site-info {
+  display: none;
+
+  padding: var(--space-sm);
+
+  background-color: var(--dashboard-raised);
+  border-radius: 8px;
+}
+
+.site-info h3 {
+  font-size: 1rem;
+  margin-block: 0.5rem;
+}
+
+.site-info p {
+  font-size: 0.7rem;
+}
+
+
+/* ========================================
+   04. SCROLLABLE WORKSPACE
+======================================== */
+
+.dashboard-workspace {
+  margin-left: var(--sidebar-width);
+
+  height: 100vh;
+  height: 100dvh;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scroll-padding-top:
+    calc(var(--dashboard-header-height) + 1rem);
+
+  min-width: 0;
+}
+
+
+/* ========================================
+   05. STICKY HEADER
+======================================== */
+
+.dashboard-header {
+  position: sticky;
+  top: 0;
+
+  z-index: 10;
+
+  min-height: var(--dashboard-header-height);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 0.5rem;
+
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+.breadcrumb strong {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.header-actions,
+.dashboard-account {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-sm);
+}
+
+.notification-icon {
+  position: relative;
+
+  font-size: 1.15rem;
+}
+
+.notification-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+  background-color: var(--dashboard-accent);
+}
+
+.account-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  background-color: var(--dashboard-accent-soft);
+  border-radius: 50%;
+
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.account-details {
+  display: none;
+}
+
+.account-details p {
+  font-size: 0.85rem;
+}
+
+.account-details span {
+  color: var(--color-muted);
+  font-size: 0.7rem;
+}
+
+
+/* ========================================
+   06. MAIN CONTENT
+======================================== */
+
+.dashboard-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--dashboard-gap);
+
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: var(--space-sm);
+
+  min-width: 0;
+}
+
+.dashboard-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+
+  gap: var(--space-md);
+  padding-block: var(--space-sm);
+}
+
+.dashboard-intro h1 {
+  font-size: clamp(1.5rem, 3vw, 2.6rem);
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+
+  margin-block: 0.65rem;
+}
+
+.dashboard-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
+.muted {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.report-date {
+  display: flex;
+  align-items: center;
+
+  gap: 0.5rem;
+  padding: 0.75rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+
+  font-size: 0.75rem;
+}
+
+
+/* ========================================
+   07. SHARED CARD STYLES
+======================================== */
+
+.dashboard-card {
+  min-width: 0;
+
+  padding: var(--space-sm);
+
+  background-color: var(--dashboard-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--dashboard-radius);
+}
+
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+
+  gap: var(--space-sm);
+}
+
+.card-heading h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+
+  margin-bottom: 0.35rem;
+}
+
+.status-success {
+  color: var(--dashboard-success);
+}
+
+.status-warning {
+  color: var(--dashboard-warning);
+}
+
+.status-danger {
+  color: var(--dashboard-danger);
+}
+
+
+/* ========================================
+   08. STATISTICS GRID
+======================================== */
+
+.stats-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+
+  gap: var(--dashboard-gap);
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  gap: var(--space-md);
+
+  min-height: 155px;
+}
+
+.featured-stat {
+  background-color: var(--dashboard-accent-dark);
+  border-color: var(--dashboard-accent-dark);
+  color: #ffffff;
+}
+
+.stat-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 0.5rem;
+
+  font-size: 0.8rem;
+}
+
+.stat-heading i {
+  font-size: 1.2rem;
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  letter-spacing: -0.06em;
+}
+
+.stat-note {
+  font-size: 0.7rem;
+}
+
+
+/* ========================================
+   09. CHARTS GRID
+======================================== */
+
+.charts-grid {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: var(--dashboard-gap);
+}
+
+.attendance-card,
+.allocation-card {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-md);
+}
+
+
+/* ========================================
+   10. CSS BAR CHART
+======================================== */
+
+.bar-chart {
+  display: flex;
+  align-items: stretch;
+
+  gap: 0.35rem;
+
+  height: 230px;
+
+  padding-top: var(--space-md);
+}
+
+.bar-column {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 0.65rem;
+
+  min-width: 0;
+}
+
+.bar-track {
+  display: flex;
+  align-items: flex-end;
+
+  flex: 1;
+
+  width: 100%;
+
+  background-color: var(--dashboard-raised);
+  border-radius: 6px;
+}
+
+.chart-bar {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  width: 100%;
+  height: var(--bar-height);
+
+  padding-top: 0.5rem;
+
+  background-color: var(--dashboard-accent-dark);
+  border-radius: 6px;
+}
+
+.highlighted-bar {
+  background-color: var(--dashboard-accent);
+  color: #141414;
+}
+
+.chart-bar span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+}
+
+.bar-column > span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--color-muted);
+}
+
+
+/* ========================================
+   11. CSS DONUT CHART
+======================================== */
+
+.donut-chart {
+  display: grid;
+  place-items: center;
+
+  width: min(190px, 100%);
+  aspect-ratio: 1;
+
+  margin: var(--space-sm) auto;
+
+  border-radius: 50%;
+
+  background: conic-gradient(
+    var(--dashboard-accent) 0% 50%,
+    var(--dashboard-success) 50% 80%,
+    var(--dashboard-warning) 80% 100%
+  );
+}
+
+.donut-centre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 75%;
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  background-color: var(--dashboard-surface);
+}
+
+.donut-centre strong {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+}
+
+.donut-centre span {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+.chart-legend {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.75rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+
+  gap: 0.5rem;
+
+  font-size: 0.8rem;
+}
+
+.legend-item strong {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+}
+
+.purple-dot {
+  background-color: var(--dashboard-accent);
+}
+
+.green-dot {
+  background-color: var(--dashboard-success);
+}
+
+.yellow-dot {
+  background-color: var(--dashboard-warning);
+}
+
+
+/* ========================================
+   12. WORKFORCE TABLE
+======================================== */
+
+.activity-card {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-md);
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.activity-table {
+  width: 100%;
+  min-width: 720px;
+
+  border-collapse: collapse;
+
+  text-align: left;
+  font-size: 0.8rem;
+}
+
+.activity-table th,
+.activity-table td {
+  padding: 1rem 0.75rem;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.activity-table th {
+  color: var(--color-muted);
+  font-weight: 500;
+  font-size: 0.7rem;
+}
+
+.activity-table td {
+  white-space: nowrap;
+}
+
+.activity-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.activity-table tbody tr:hover {
+  background-color: var(--dashboard-raised);
+}
+
+.employee {
+  display: flex;
+  align-items: center;
+
+  gap: 0.75rem;
+}
+
+.employee-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background-color: var(--dashboard-accent-soft);
+
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+}
+
+.status-tag {
+  display: inline-block;
+
+  padding: 0.35rem 0.6rem;
+
+  border: 1px solid currentColor;
+  border-radius: 20px;
+
+  font-size: 0.65rem;
+}
+
+
+/* ========================================
+   13. COMPLIANCE PROGRESS
+======================================== */
+
+.compliance-card {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-md);
+}
+
+.progress-item {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.65rem;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: var(--space-xs);
+
+  font-size: 0.8rem;
+}
+
+.progress-heading strong {
+  font-family: var(--font-mono);
+}
+
+.progress-track {
+  height: 10px;
+
+  overflow: hidden;
+
+  background-color: var(--dashboard-raised);
+  border-radius: 20px;
+}
+
+.progress-fill {
+  width: var(--progress);
+  height: 100%;
+
+  background-color: var(--dashboard-success);
+  border-radius: 20px;
+}
+
+.warning-fill {
+  background-color: var(--dashboard-warning);
+}
+
+
+/* ========================================
+   14. FOOTER
+======================================== */
+
+.dashboard-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: var(--space-sm);
+
+  padding-block: var(--space-md);
+
+  border-top: 1px solid var(--color-border);
+
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-muted);
+}
+
+
+/* ========================================
+   15. TABLET
+======================================== */
+
+@media (min-width: 768px) {
+
+  .dashboard-page {
+    --sidebar-width: 200px;
+  }
+
+  .dashboard-sidebar {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .dashboard-brand {
+    justify-content: flex-start;
+  }
+
+  .dashboard-brand span,
+  .nav-label,
+  .site-info,
+  .account-details {
+    display: block;
+  }
+
+  .nav-label {
+    margin-bottom: 0.5rem;
+  }
+
+  .nav-link {
+    justify-content: flex-start;
+  }
+
+  .nav-link span {
+    position: static;
+
+    width: auto;
+    height: auto;
+
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .dashboard-header {
+    padding-inline: var(--space-md);
+  }
+
+  .dashboard-content {
+    padding: var(--space-md);
+  }
+
+  .dashboard-card {
+    padding: var(--space-md);
+  }
+
+}
+
+
+/* ========================================
+   16. DESKTOP
+======================================== */
+
+@media (min-width: 1200px) {
+
+  .dashboard-page {
+    --sidebar-width: 240px;
+  }
+
+  .dashboard-content {
+    padding: var(--space-lg);
+  }
+
+  .stats-grid {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+  }
+
+  .charts-grid {
+    grid-template-columns:
+      minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+
+  .bar-chart {
+    gap: 0.75rem;
+  }
+
+}
+
+/* 17 — Shared navigation inside the sticky dashboard header */
+.dashboard-header {
+  flex-wrap: wrap;
+}
+.dashboard-header .dashboard-lab-nav {
+  display: flex;
+  flex: 1 1 340px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-width: 0;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  position: static;
+}
+.dashboard-header .lab-breadcrumb,
+.dashboard-header .lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+}
+.dashboard-header .header-actions {
+  margin-left: auto;
+}
+.dashboard-workspace {
+  scroll-padding-top: 180px;
+}
+@media (max-width: 767px) {
+  .dashboard-header .header-actions { display: none; }
+  .dashboard-header .dashboard-lab-nav { flex-basis: 100%; }
+  .dashboard-header .lab-count { display: none; }
+  .bar-chart { gap: .2rem; }
+  .chart-bar span, .bar-column > span { font-size: .55rem; }
+}
+@media (min-width: 1200px) {
+  .dashboard-workspace { scroll-padding-top: 110px; }
+}
+

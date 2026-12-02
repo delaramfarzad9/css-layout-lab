@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>05 — Dashboard | Layout Lab</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/navigation.css">
+</head>
+
+<body class="dashboard-page">
+
+  <!-- 01 — Fixed sidebar -->
+  <aside class="dashboard-sidebar">
+
+    <a href="../index.html" class="dashboard-brand" aria-label="SiteFlow — all layouts">
+      <i class="bi bi-buildings" aria-hidden="true"></i>
+      <span>SiteFlow.</span>
+    </a>
+
+    <nav class="dashboard-nav" aria-label="Dashboard navigation">
+
+      <p class="nav-label">WORKSPACE</p>
+
+      <a href="#overview" class="nav-link">
+        <i class="bi bi-grid" aria-hidden="true"></i>
+        <span>Overview</span>
+      </a>
+
+      <a href="#workforce" class="nav-link">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Workforce</span>
+      </a>
+
+      <a href="#allocation" class="nav-link">
+        <i class="bi bi-building" aria-hidden="true"></i>
+        <span>Sites</span>
+      </a>
+
+      <a href="#attendance" class="nav-link">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        <span>Attendance</span>
+      </a>
+
+      <a href="#compliance" class="nav-link">
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+        <span>Compliance</span>
+      </a>
+
+      <a href="#activity" class="nav-link">
+        <i class="bi bi-bar-chart" aria-hidden="true"></i>
+        <span>Reports</span>
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <div class="site-info">
+        <p class="nav-label">ACTIVE SITE</p>
+        <h3>Warwick</h3>
+        <p class="status-success">● Operational</p>
+      </div>
+
+      <a href="../index.html" class="nav-link">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        <span>Layout Lab</span>
+      </a>
+
+    </div>
+
+  </aside>
+
+
+  <!-- 02 — Scrollable workspace -->
+  <div class="dashboard-workspace">
+
+    <!-- Sticky header -->
+    <header class="dashboard-header">
+
+      <div class="lab-nav dashboard-lab-nav">
+        <nav class="lab-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html" class="lab-home">LAYOUT LAB.</a>
+          <span class="lab-separator" aria-hidden="true">/</span>
+          <span class="lab-current" aria-current="page">05 — Dashboard</span>
+        </nav>
+        <nav class="lab-controls" aria-label="Layout navigation">
+          <span class="lab-count">05 / 05</span>
+          <a href="../index.html">All layouts</a>
+          <a href="equal-height.html" aria-label="Previous layout: Equal-height Cards">&larr;</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+
+        <div class="notification-icon">
+          <i class="bi bi-bell" aria-hidden="true"></i>
+          <span class="notification-dot"></span>
+        </div>
+
+        <div class="dashboard-account">
+
+          <span class="account-avatar">JP</span>
+
+          <div class="account-details">
+            <p>Jordan Patel</p>
+            <span>Site Manager</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <!-- Main dashboard content -->
+    <main class="dashboard-content" id="overview">
+
+      <!-- Introduction -->
+      <section class="dashboard-intro">
+
+        <div>
+          <p class="dashboard-label">
+            WORKFORCE MANAGEMENT / 05
+          </p>
+
+          <h1>Workforce overview</h1>
+
+          <p class="muted">
+            Monitor site activity, attendance and workforce compliance.
+          </p>
+        </div>
+
+        <div class="report-date">
+          <i class="bi bi-calendar3" aria-hidden="true"></i>
+          <span>December 2026</span>
+        </div>
+
+      </section>
+
+
+      <!-- Statistics -->
+      <section class="stats-grid"
+               id="workforce"
+               aria-label="Workforce statistics">
+
+        <article class="dashboard-card stat-card featured-stat">
+
+          <div class="stat-heading">
+            <span>Total workforce</span>
+            <i class="bi bi-people" aria-hidden="true"></i>
+          </div>
+
+          <p class="stat-value">248</p>
+
+          <p class="stat-note">
+            <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            +12 this month
+          </p>
+
+        </article>
+
+        <article class="dashboard-card stat-card">
+
+          <div class="stat-heading">
+            <span>On site today</span>
+            <i class="bi bi-person-check" aria-hidden="true"></i>
+          </div>
+
+          <p class="stat-value">186</p>
+
+          <p class="stat-note status-success">
+            75% attendance
+          </p>
+
+        </article>
+
+        <article class="dashboard-card stat-card">
+
+          <div class="stat-heading">
+            <span>Compliance</span>
+            <i class="bi bi-shield-check" aria-hidden="true"></i>
+          </div>
+
+          <p class="stat-value">96%</p>
+
+          <p class="stat-note status-success">
+            +2.4% this month
+          </p>
+
+        </article>
+
+        <article class="dashboard-card stat-card">
+
+          <div class="stat-heading">
+            <span>Pending reviews</span>
+            <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+          </div>
+
+          <p class="stat-value">08</p>
+
+          <p class="stat-note status-warning">
+            Requires attention
+          </p>
+
+        </article>
+
+      </section>
+
+
+      <!-- Charts -->
+      <section class="charts-grid"
+               aria-label="Workforce analytics">
+
+        <!-- Attendance chart -->
+        <article class="dashboard-card attendance-card"
+                 id="attendance">
+
+          <div class="card-heading">
+            <div>
+              <h2>Weekly attendance</h2>
+              <p class="muted">Workforce activity by day</p>
+            </div>
+
+            <span class="dashboard-label">THIS WEEK</span>
+          </div>
+
+          <div class="bar-chart"
+               role="img"
+               aria-label="Attendance: Monday 170, Tuesday 190, Wednesday 180, Thursday 200, Friday 160, Saturday 80, Sunday 50.">
+
+            <div class="bar-column">
+              <div class="bar-track">
+                <div class="chart-bar" style="--bar-height: 85%">
+                  <span>170</span>
+                </div>
+              </div>
+              <span>Mon</span>
+            </div>
+
+            <div class="bar-column">
+              <div class="bar-track">
+                <div class="chart-bar" style="--bar-height: 95%">
+                  <span>190</span>
+                </div>
+              </div>
+              <span>Tue</span>
+            </div>
+
+            <div class="bar-column">
+              <div class="bar-track">
+                <div class="chart-bar" style="--bar-height: 90%">
+                  <span>180</span>
+                </div>
+              </div>
+              <span>Wed</span>
+            </div>
+
+            <div class="bar-column">
+              <div class="bar-track">
+                <div class="chart-bar highlighted-bar"
+                     style="--bar-height: 100%">
+                  <span>200</span>
+                </div>
+              </div>
+              <span>Thu</span>
+            </div>
+
+            <div class="bar-column">
+              <div class="bar-track">
+                <div class="chart-bar" style="--bar-height: 80%">
+                  <span>160</span>
+                </div>
+              </div>
+              <span>Fri</span>
+            </div>
+
+            <div class="bar-column">
+              <div class="bar-track">
+                <div class="chart-bar" style="--bar-height: 40%">
+                  <span>80</span>
+                </div>
+              </div>
+              <span>Sat</span>
+            </div>
+
+            <div class="bar-column">
+              <div class="bar-track">
+                <div class="chart-bar" style="--bar-height: 25%">
+                  <span>50</span>
+                </div>
+              </div>
+              <span>Sun</span>
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <!-- Allocation chart -->
+        <article class="dashboard-card allocation-card"
+                 id="allocation">
+
+          <div class="card-heading">
+            <div>
+              <h2>Workforce allocation</h2>
+              <p class="muted">Distribution across sites</p>
+            </div>
+          </div>
+
+          <div class="donut-chart"
+               role="img"
+               aria-label="Workforce allocation: Warwick 50%, Coventry 30%, other sites 20%.">
+
+            <div class="donut-centre">
+              <strong>248</strong>
+              <span>Operatives</span>
+            </div>
+
+          </div>
+
+          <div class="chart-legend">
+
+            <div class="legend-item">
+              <span class="legend-dot purple-dot"></span>
+              <span>Warwick</span>
+              <strong>50%</strong>
+            </div>
+
+            <div class="legend-item">
+              <span class="legend-dot green-dot"></span>
+              <span>Coventry</span>
+              <strong>30%</strong>
+            </div>
+
+            <div class="legend-item">
+              <span class="legend-dot yellow-dot"></span>
+              <span>Other sites</span>
+              <strong>20%</strong>
+            </div>
+
+          </div>
+
+        </article>
+
+      </section>
+
+
+      <!-- Recent activity -->
+      <section class="dashboard-card activity-card"
+               id="activity">
+
+        <div class="card-heading">
+          <div>
+            <h2>Recent workforce activity</h2>
+            <p class="muted">Latest operative check-ins</p>
+          </div>
+
+          <span class="dashboard-label">LATEST ACTIVITY</span>
+        </div>
+
+        <div class="table-wrapper"
+             tabindex="0"
+             role="region"
+             aria-label="Scrollable workforce activity table">
+
+          <table class="activity-table">
+
+            <thead>
+              <tr>
+                <th scope="col">Operative</th>
+                <th scope="col">Role</th>
+                <th scope="col">Site</th>
+                <th scope="col">Check-in</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>
+                  <div class="employee">
+                    <span class="employee-avatar">JM</span>
+                    James Mitchell
+                  </div>
+                </td>
+                <td>Site Engineer</td>
+                <td>Warwick</td>
+                <td>07:42</td>
+                <td>
+                  <span class="status-tag status-success">
+                    On site
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="employee">
+                    <span class="employee-avatar">SW</span>
+                    Sarah Wilson
+                  </div>
+                </td>
+                <td>Safety Officer</td>
+                <td>Coventry</td>
+                <td>07:51</td>
+                <td>
+                  <span class="status-tag status-success">
+                    On site
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="employee">
+                    <span class="employee-avatar">DB</span>
+                    Daniel Brown
+                  </div>
+                </td>
+                <td>Electrician</td>
+                <td>Warwick</td>
+                <td>08:02</td>
+                <td>
+                  <span class="status-tag status-warning">
+                    Pending
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="employee">
+                    <span class="employee-avatar">ET</span>
+                    Emily Taylor
+                  </div>
+                </td>
+                <td>Site Supervisor</td>
+                <td>Warwick</td>
+                <td>08:15</td>
+                <td>
+                  <span class="status-tag status-success">
+                    On site
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="employee">
+                    <span class="employee-avatar">MW</span>
+                    Michael White
+                  </div>
+                </td>
+                <td>Contractor</td>
+                <td>Coventry</td>
+                <td>08:24</td>
+                <td>
+                  <span class="status-tag status-danger">
+                    Review required
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="employee">
+                    <span class="employee-avatar">OL</span>
+                    Olivia Lewis
+                  </div>
+                </td>
+                <td>Project Engineer</td>
+                <td>Warwick</td>
+                <td>08:32</td>
+                <td>
+                  <span class="status-tag status-success">
+                    On site
+                  </span>
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+
+      <!-- Compliance summary -->
+      <section class="dashboard-card compliance-card" id="compliance">
+
+        <div class="card-heading">
+          <div>
+            <h2>Compliance summary</h2>
+            <p class="muted">Workforce qualifications and training</p>
+          </div>
+        </div>
+
+        <div class="progress-item">
+
+          <div class="progress-heading">
+            <span>Site inductions</span>
+            <strong>98%</strong>
+          </div>
+
+          <div class="progress-track"
+               role="progressbar"
+               aria-label="Site inductions"
+               aria-valuenow="98"
+               aria-valuemin="0"
+               aria-valuemax="100">
+
+            <div class="progress-fill" style="--progress: 98%"></div>
+
+          </div>
+
+        </div>
+
+        <div class="progress-item">
+
+          <div class="progress-heading">
+            <span>Verified qualifications</span>
+            <strong>96%</strong>
+          </div>
+
+          <div class="progress-track"
+               role="progressbar"
+               aria-label="Verified qualifications"
+               aria-valuenow="96"
+               aria-valuemin="0"
+               aria-valuemax="100">
+
+            <div class="progress-fill" style="--progress: 96%"></div>
+
+          </div>
+
+        </div>
+
+        <div class="progress-item">
+
+          <div class="progress-heading">
+            <span>Safety training</span>
+            <strong>89%</strong>
+          </div>
+
+          <div class="progress-track"
+               role="progressbar"
+               aria-label="Safety training"
+               aria-valuenow="89"
+               aria-valuemin="0"
+               aria-valuemax="100">
+
+            <div class="progress-fill warning-fill"
+                 style="--progress: 89%"></div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <footer class="dashboard-footer">
+        <span>SiteFlow &copy; 2026 — Concept UI</span>
+        <span>CSS Layout Lab / Challenge 05</span>
+      </footer>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
